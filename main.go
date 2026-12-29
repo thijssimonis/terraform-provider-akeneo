@@ -36,7 +36,7 @@ func main() {
 	var pluginPath string
 
 	flag.BoolVar(&debug, "debug", false, "set to true to run the provider with support for debuggers like delve")
-	flag.StringVar(&pluginPath, "registry", "registry.terraform.io/0xfrej/akeneo", "specify path, useful for local debugging")
+	flag.StringVar(&pluginPath, "registry", "registry.terraform.io/thijssimonis/akeneo", "specify path, useful for local debugging")
 	flag.Parse()
 
 	opts := providerserver.ServeOpts{

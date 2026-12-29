@@ -1,8 +1,8 @@
 terraform {
   required_providers {
     akeneo = {
-      source  = "0xfrej/akeneo"
-      version = "0.2.0"
+      source  = "thijssimonis/akeneo"
+      version = "1.0.0"
     }
   }
 }
