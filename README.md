@@ -25,6 +25,8 @@ At the moment Akeneo does not support deletion of most of these types, so does t
 
 ## Developing the Provider
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for commit message rules.
+
 If you wish to work on the provider, you'll first need [Go](http://www.golang.org) installed on your machine (see [Requirements](#requirements) above).
 
 To compile the provider, run `go install`. This will build the provider and put the provider binary in the `$GOPATH/bin` directory.
