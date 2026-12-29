@@ -227,7 +227,7 @@ func (r *FamilyResource) Delete(ctx context.Context, req resource.DeleteRequest,
 
 	resp.Diagnostics.AddError(
 		"This resource does not support deletes",
-		"This resource does not support deletes. The Akeneo API does not support deletes for attributes.",
+		"This resource does not support deletes. The Akeneo API does not support deletes for families.",
 	)
 }
 
