@@ -3,8 +3,8 @@ package provider
 import (
 	"context"
 	"fmt"
-	"github.com/0xfrej/terraform-provider-akeneo/internal/akeneox"
-	"github.com/0xfrej/terraform-provider-akeneo/internal/validator/stringvalidatorx"
+	"github.com/thijssimonis/terraform-provider-akeneo/internal/akeneox"
+	"github.com/thijssimonis/terraform-provider-akeneo/internal/validator/stringvalidatorx"
 	goakeneo "github.com/ezifyio/go-akeneo"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/mapvalidator"
@@ -255,7 +255,7 @@ func (r *FamilyVariantResource) mapToApiObject(ctx context.Context, diags *diag.
 		Code: data.Code.ValueString(),
 	}
 
-	if !(data.Labels.IsNull() || data.Labels.IsUnknown()) {
+	if !data.Labels.IsNull() && !data.Labels.IsUnknown() {
 		elements := make(map[string]types.String, len(data.Labels.Elements()))
 		diags.Append(data.Labels.ElementsAs(ctx, &elements, false)...)
 		labels := make(map[string]string)

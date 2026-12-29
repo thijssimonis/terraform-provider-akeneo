@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/0xfrej/terraform-provider-akeneo/internal/akeneox"
-	"github.com/0xfrej/terraform-provider-akeneo/internal/validator/stringvalidatorx"
+	"github.com/thijssimonis/terraform-provider-akeneo/internal/akeneox"
+	"github.com/thijssimonis/terraform-provider-akeneo/internal/validator/stringvalidatorx"
 	goakeneo "github.com/ezifyio/go-akeneo"
 	"github.com/hashicorp/terraform-plugin-framework-validators/mapvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
@@ -242,7 +242,7 @@ func (r *ChannelResource) mapToApiObject(ctx context.Context, diags *diag.Diagno
 		Code: data.Code.ValueString(),
 	}
 
-	if !(data.Labels.IsNull() || data.Labels.IsUnknown()) {
+	if !data.Labels.IsNull() && !data.Labels.IsUnknown() {
 		elements := make(map[string]types.String, len(data.Labels.Elements()))
 		diags.Append(data.Labels.ElementsAs(ctx, &elements, false)...)
 		labels := make(map[string]string)
@@ -252,7 +252,7 @@ func (r *ChannelResource) mapToApiObject(ctx context.Context, diags *diag.Diagno
 		a.Labels = labels
 	}
 
-	if !(data.Locales.IsNull() || data.Locales.IsUnknown()) {
+	if !data.Locales.IsNull() && !data.Locales.IsUnknown() {
 		elements := make([]types.String, 0, len(data.Locales.Elements()))
 		diags.Append(data.Locales.ElementsAs(ctx, &elements, false)...)
 		locales := make([]string, len(elements))
@@ -262,7 +262,7 @@ func (r *ChannelResource) mapToApiObject(ctx context.Context, diags *diag.Diagno
 		a.Locales = locales
 	}
 
-	if !(data.Currencies.IsNull() || data.Currencies.IsUnknown()) {
+	if !data.Currencies.IsNull() && !data.Currencies.IsUnknown() {
 		elements := make([]types.String, 0, len(data.Currencies.Elements()))
 		diags.Append(data.Currencies.ElementsAs(ctx, &elements, false)...)
 		currencies := make([]string, len(elements))
@@ -272,11 +272,11 @@ func (r *ChannelResource) mapToApiObject(ctx context.Context, diags *diag.Diagno
 		a.Currencies = currencies
 	}
 
-	if !(data.CategoryTree.IsNull() || data.CategoryTree.IsUnknown()) {
+	if !data.CategoryTree.IsNull() && !data.CategoryTree.IsUnknown() {
 		a.CategoryTree = data.CategoryTree.ValueString()
 	}
 
-	if !(data.ConversionUnits.IsNull() || data.ConversionUnits.IsUnknown()) {
+	if !data.ConversionUnits.IsNull() && !data.ConversionUnits.IsUnknown() {
 		elements := make(map[string]types.String, len(data.ConversionUnits.Elements()))
 		diags.Append(data.ConversionUnits.ElementsAs(ctx, &elements, false)...)
 		units := make(map[string]string)

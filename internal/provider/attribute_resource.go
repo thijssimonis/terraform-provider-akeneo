@@ -3,8 +3,8 @@ package provider
 import (
 	"context"
 	"fmt"
-	"github.com/0xfrej/terraform-provider-akeneo/internal/akeneox"
-	"github.com/0xfrej/terraform-provider-akeneo/internal/validator/stringvalidatorx"
+	"github.com/thijssimonis/terraform-provider-akeneo/internal/akeneox"
+	"github.com/thijssimonis/terraform-provider-akeneo/internal/validator/stringvalidatorx"
 	goakeneo "github.com/ezifyio/go-akeneo"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
@@ -375,109 +375,109 @@ func (r *AttributeResource) mapToApiObject(ctx context.Context, diags *diag.Diag
 		Group: data.Group.ValueString(),
 	}
 
-	if !(data.SortOrder.IsNull() || data.SortOrder.IsUnknown()) {
+	if !data.SortOrder.IsNull() && !data.SortOrder.IsUnknown() {
 		v := int(data.SortOrder.ValueInt64())
 		a.SortOrder = &v
 	}
 
-	if !(data.Localizable.IsNull() || data.Localizable.IsUnknown()) {
+	if !data.Localizable.IsNull() && !data.Localizable.IsUnknown() {
 		v := data.Localizable.ValueBool()
 		a.Localizable = &v
 	}
 
-	if !(data.Scopable.IsNull() || data.Scopable.IsUnknown()) {
+	if !data.Scopable.IsNull() && !data.Scopable.IsUnknown() {
 		v := data.Scopable.ValueBool()
 		a.Scopable = &v
 	}
 
-	if !(data.Unique.IsNull() || data.Unique.IsUnknown()) {
+	if !data.Unique.IsNull() && !data.Unique.IsUnknown() {
 		v := data.Unique.ValueBool()
 		a.Unique = &v
 	}
 
-	if !(data.UseableAsGridFilter.IsNull() || data.UseableAsGridFilter.IsUnknown()) {
+	if !data.UseableAsGridFilter.IsNull() && !data.UseableAsGridFilter.IsUnknown() {
 		v := data.UseableAsGridFilter.ValueBool()
 		a.UseableAsGridFilter = &v
 	}
 
-	if !(data.MaxCharacters.IsNull() || data.MaxCharacters.IsUnknown()) {
+	if !data.MaxCharacters.IsNull() && !data.MaxCharacters.IsUnknown() {
 		v := int(data.MaxCharacters.ValueInt64())
 		a.MaxCharacters = &v
 	}
 
-	if !(data.ValidationRule.IsNull() || data.ValidationRule.IsUnknown()) {
+	if !data.ValidationRule.IsNull() && !data.ValidationRule.IsUnknown() {
 		v := data.ValidationRule.ValueString()
 		a.ValidationRule = &v
 	}
 
-	if !(data.ValidationRegexp.IsNull() || data.ValidationRegexp.IsUnknown()) {
+	if !data.ValidationRegexp.IsNull() && !data.ValidationRegexp.IsUnknown() {
 		v := data.ValidationRegexp.ValueString()
 		a.ValidationRegexp = &v
 	}
 
-	if !(data.WysiwygEnabled.IsNull() || data.WysiwygEnabled.IsUnknown()) {
+	if !data.WysiwygEnabled.IsNull() && !data.WysiwygEnabled.IsUnknown() {
 		v := data.WysiwygEnabled.ValueBool()
 		a.WysiwygEnabled = &v
 	}
 
-	if !(data.NumberMin.IsNull() || data.NumberMin.IsUnknown()) {
+	if !data.NumberMin.IsNull() && !data.NumberMin.IsUnknown() {
 		v, _ := data.NumberMin.ValueBigFloat().Float64()
 		r := strconv.FormatFloat(v, 'f', -1, 64)
 		a.NumberMin = &r
 	}
 
-	if !(data.NumberMax.IsNull() || data.NumberMax.IsUnknown()) {
+	if !data.NumberMax.IsNull() && !data.NumberMax.IsUnknown() {
 		v, _ := data.NumberMax.ValueBigFloat().Float64()
 		r := strconv.FormatFloat(v, 'f', -1, 64)
 		a.NumberMax = &r
 	}
 
-	if !(data.DecimalsAllowed.IsNull() || data.DecimalsAllowed.IsUnknown()) {
+	if !data.DecimalsAllowed.IsNull() && !data.DecimalsAllowed.IsUnknown() {
 		v := data.DecimalsAllowed.ValueBool()
 		a.DecimalsAllowed = &v
 	}
 
-	if !(data.NegativeAllowed.IsNull() || data.NegativeAllowed.IsUnknown()) {
+	if !data.NegativeAllowed.IsNull() && !data.NegativeAllowed.IsUnknown() {
 		v := data.NegativeAllowed.ValueBool()
 		a.NegativeAllowed = &v
 	}
 
-	if !(data.MetricFamily.IsNull() || data.MetricFamily.IsUnknown()) {
+	if !data.MetricFamily.IsNull() && !data.MetricFamily.IsUnknown() {
 		v := data.MetricFamily.ValueString()
 		a.MetricFamily = &v
 	}
 
-	if !(data.DefaultMetricUnit.IsNull() || data.DefaultMetricUnit.IsUnknown()) {
+	if !data.DefaultMetricUnit.IsNull() && !data.DefaultMetricUnit.IsUnknown() {
 		v := data.DefaultMetricUnit.ValueString()
 		a.DefaultMetricUnit = &v
 	}
 
-	if !(data.DateMin.IsNull() || data.DateMin.IsUnknown()) {
+	if !data.DateMin.IsNull() && !data.DateMin.IsUnknown() {
 		v := data.DateMin.ValueString()
 		a.DateMin = &v
 	}
 
-	if !(data.DateMax.IsNull() || data.DateMax.IsUnknown()) {
+	if !data.DateMax.IsNull() && !data.DateMax.IsUnknown() {
 		v := data.DateMax.ValueString()
 		a.DateMax = &v
 	}
 
-	if !(data.MaxFileSize.IsNull() || data.MaxFileSize.IsUnknown()) {
+	if !data.MaxFileSize.IsNull() && !data.MaxFileSize.IsUnknown() {
 		v := strconv.Itoa(int(data.MaxFileSize.ValueInt64()))
 		a.MaxFileSize = &v
 	}
 
-	if !(data.ReferenceDataName.IsNull() || data.ReferenceDataName.IsUnknown()) {
+	if !data.ReferenceDataName.IsNull() && !data.ReferenceDataName.IsUnknown() {
 		v := data.ReferenceDataName.ValueString()
 		a.ReferenceDataName = &v
 	}
 
-	if !(data.DefaultValue.IsNull() || data.DefaultValue.IsUnknown()) {
+	if !data.DefaultValue.IsNull() && !data.DefaultValue.IsUnknown() {
 		v := data.DefaultValue.ValueBool()
 		a.DefaultValue = &v
 	}
 
-	if !(data.Labels.IsNull() || data.Labels.IsUnknown()) {
+	if !data.Labels.IsNull() && !data.Labels.IsUnknown() {
 		elements := make(map[string]types.String, len(data.Labels.Elements()))
 		diags.Append(data.Labels.ElementsAs(ctx, &elements, false)...)
 		labels := make(map[string]string)
@@ -487,7 +487,7 @@ func (r *AttributeResource) mapToApiObject(ctx context.Context, diags *diag.Diag
 		a.Labels = labels
 	}
 
-	if !(data.GroupLabels.IsNull() || data.GroupLabels.IsUnknown()) {
+	if !data.GroupLabels.IsNull() && !data.GroupLabels.IsUnknown() {
 		elements := make(map[string]types.String, len(data.GroupLabels.Elements()))
 		diags.Append(data.GroupLabels.ElementsAs(ctx, &elements, false)...)
 		labels := make(map[string]string)
@@ -497,7 +497,7 @@ func (r *AttributeResource) mapToApiObject(ctx context.Context, diags *diag.Diag
 		a.GroupLabels = labels
 	}
 
-	if !(data.AvailableLocales.IsNull() || data.AvailableLocales.IsUnknown()) {
+	if !data.AvailableLocales.IsNull() && !data.AvailableLocales.IsUnknown() {
 		elements := make([]types.String, 0, len(data.AvailableLocales.Elements()))
 		diags.Append(data.AvailableLocales.ElementsAs(ctx, &elements, false)...)
 		locales := make([]string, len(elements))
@@ -507,7 +507,7 @@ func (r *AttributeResource) mapToApiObject(ctx context.Context, diags *diag.Diag
 		a.AvailableLocales = locales
 	}
 
-	if !(data.AllowedExtensions.IsNull() || data.AllowedExtensions.IsUnknown()) {
+	if !data.AllowedExtensions.IsNull() && !data.AllowedExtensions.IsUnknown() {
 		elements := make([]types.String, 0, len(data.AllowedExtensions.Elements()))
 		diags.Append(data.AllowedExtensions.ElementsAs(ctx, &elements, false)...)
 		exts := make([]string, len(elements))
@@ -517,7 +517,7 @@ func (r *AttributeResource) mapToApiObject(ctx context.Context, diags *diag.Diag
 		a.AllowedExtensions = exts
 	}
 
-	if !(data.TableConfiguration.IsNull() || data.TableConfiguration.IsUnknown()) {
+	if !data.TableConfiguration.IsNull() && !data.TableConfiguration.IsUnknown() {
 		elements := make([]types.String, 0, len(data.TableConfiguration.Elements()))
 		diags.Append(data.TableConfiguration.ElementsAs(ctx, &elements, false)...)
 		cfg := make([]string, len(elements))

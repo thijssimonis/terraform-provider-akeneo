@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/0xfrej/terraform-provider-akeneo/internal/akeneox"
-	"github.com/0xfrej/terraform-provider-akeneo/internal/validator/stringvalidatorx"
+	"github.com/thijssimonis/terraform-provider-akeneo/internal/akeneox"
+	"github.com/thijssimonis/terraform-provider-akeneo/internal/validator/stringvalidatorx"
 	"github.com/hashicorp/terraform-plugin-framework-validators/mapvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
@@ -225,7 +225,7 @@ func (r *AssociationTypeResource) mapToApiObject(ctx context.Context, diags *dia
 		Code: data.Code.ValueString(),
 	}
 
-	if !(data.Labels.IsNull() || data.Labels.IsUnknown()) {
+	if !data.Labels.IsNull() && !data.Labels.IsUnknown() {
 		elements := make(map[string]types.String, len(data.Labels.Elements()))
 		diags.Append(data.Labels.ElementsAs(ctx, &elements, false)...)
 		labels := make(map[string]string)
@@ -235,12 +235,12 @@ func (r *AssociationTypeResource) mapToApiObject(ctx context.Context, diags *dia
 		a.Labels = labels
 	}
 
-	if !(data.IsQuantified.IsNull() || data.IsQuantified.IsUnknown()) {
+	if !data.IsQuantified.IsNull() && !data.IsQuantified.IsUnknown() {
 		v := data.IsQuantified.ValueBool()
 		a.IsQuantified = &v
 	}
 
-	if !(data.IsTwoWay.IsNull() || data.IsTwoWay.IsUnknown()) {
+	if !data.IsTwoWay.IsNull() && !data.IsTwoWay.IsUnknown() {
 		v := data.IsTwoWay.ValueBool()
 		a.IsTwoWay = &v
 	}

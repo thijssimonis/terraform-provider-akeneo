@@ -3,8 +3,8 @@ package provider
 import (
 	"context"
 	"fmt"
-	"github.com/0xfrej/terraform-provider-akeneo/internal/akeneox"
-	"github.com/0xfrej/terraform-provider-akeneo/internal/validator/stringvalidatorx"
+	"github.com/thijssimonis/terraform-provider-akeneo/internal/akeneox"
+	"github.com/thijssimonis/terraform-provider-akeneo/internal/validator/stringvalidatorx"
 	goakeneo "github.com/ezifyio/go-akeneo"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/mapvalidator"
@@ -232,12 +232,12 @@ func (r *AttributeOptionResource) mapToApiObject(ctx context.Context, diags *dia
 		Attribute: data.Attribute.ValueString(),
 	}
 
-	if !(data.SortOrder.IsNull() || data.SortOrder.IsUnknown()) {
+	if !data.SortOrder.IsNull() && !data.SortOrder.IsUnknown() {
 		v := int(data.SortOrder.ValueInt64())
 		a.SortOrder = &v
 	}
 
-	if !(data.Labels.IsNull() || data.Labels.IsUnknown()) {
+	if !data.Labels.IsNull() && !data.Labels.IsUnknown() {
 		elements := make(map[string]types.String, len(data.Labels.Elements()))
 		diags.Append(data.Labels.ElementsAs(ctx, &elements, false)...)
 		labels := make(map[string]string)

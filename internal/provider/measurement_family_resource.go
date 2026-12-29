@@ -3,8 +3,8 @@ package provider
 import (
 	"context"
 	"fmt"
-	"github.com/0xfrej/terraform-provider-akeneo/internal/akeneox"
-	"github.com/0xfrej/terraform-provider-akeneo/internal/validator/stringvalidatorx"
+	"github.com/thijssimonis/terraform-provider-akeneo/internal/akeneox"
+	"github.com/thijssimonis/terraform-provider-akeneo/internal/validator/stringvalidatorx"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/mapvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
@@ -337,7 +337,7 @@ func (r *MeasurementFamilyResource) mapToApiObject(ctx context.Context, diags *d
 		StandardUnitCode: data.StandardUnitCode.ValueString(),
 	}
 
-	if !(data.Labels.IsNull() || data.Labels.IsUnknown()) {
+	if !data.Labels.IsNull() && !data.Labels.IsUnknown() {
 		elements := make(map[string]types.String, len(data.Labels.Elements()))
 		diags.Append(data.Labels.ElementsAs(ctx, &elements, false)...)
 		labels := make(map[string]string)
@@ -354,7 +354,7 @@ func (r *MeasurementFamilyResource) mapToApiObject(ctx context.Context, diags *d
 			Symbol: unit.Symbol.ValueString(),
 		}
 
-		if !(unit.Labels.IsNull() || unit.Labels.IsUnknown()) {
+		if !unit.Labels.IsNull() && !unit.Labels.IsUnknown() {
 			elements := make(map[string]types.String, len(unit.Labels.Elements()))
 			diags.Append(unit.Labels.ElementsAs(ctx, &elements, false)...)
 			labels := make(map[string]string)
