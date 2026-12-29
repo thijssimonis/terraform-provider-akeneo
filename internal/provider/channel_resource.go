@@ -78,11 +78,9 @@ func (r *ChannelResource) Schema(ctx context.Context, req resource.SchemaRequest
 				Required:    true,
 			},
 			"conversion_units": schema.MapAttribute{
-				Description: "Converion units assigned to the chennel",
+				Description: "Conversion units assigned to the channel",
 				Optional:    true,
-				ElementType: types.ListType{
-					ElemType: types.StringType,
-				},
+				ElementType: types.StringType,
 			},
 		},
 	}

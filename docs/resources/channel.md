@@ -24,5 +24,5 @@ Akeneo channel resource
 
 ### Optional
 
-- `conversion_units` (Map of List of String) Converion units assigned to the chennel
+- `conversion_units` (Map of String) Conversion units assigned to the channel
 - `labels` (Map of String) Label definition per locale

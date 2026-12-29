@@ -316,10 +316,10 @@ func TestAttributeResource(t *testing.T) {
 				if !data.DecimalsAllowed.ValueBool() || data.NegativeAllowed.ValueBool() {
 					t.Fatalf("decimals=%v negative=%v", data.DecimalsAllowed.ValueBool(), data.NegativeAllowed.ValueBool())
 				}
-				min, _ := data.NumberMin.ValueBigFloat().Float64()
-				max, _ := data.NumberMax.ValueBigFloat().Float64()
-				if min != 0 || max != 100 {
-					t.Fatalf("number range = %v %v", min, max)
+				numberMin, _ := data.NumberMin.ValueBigFloat().Float64()
+				numberMax, _ := data.NumberMax.ValueBigFloat().Float64()
+				if numberMin != 0 || numberMax != 100 {
+					t.Fatalf("number range = %v %v", numberMin, numberMax)
 				}
 			},
 		},
