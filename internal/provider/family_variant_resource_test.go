@@ -7,6 +7,11 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 )
 
+func TestFamilyVariantResourceDelete(t *testing.T) {
+	t.Parallel()
+	assertDeleteUnsupported(t, &FamilyVariantResource{}, "akeneo_family_variant", "This resource does not support deletes. The Akeneo API does not support deletes for family variants.")
+}
+
 func TestFamilyVariantResource(t *testing.T) {
 	t.Parallel()
 

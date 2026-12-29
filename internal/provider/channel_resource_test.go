@@ -7,6 +7,11 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 )
 
+func TestChannelResourceDelete(t *testing.T) {
+	t.Parallel()
+	assertDeleteUnsupported(t, &ChannelResource{}, "akeneo_channel", "This resource does not support deletes. The Akeneo API does not support deletes for channels.")
+}
+
 func TestChannelResource(t *testing.T) {
 	t.Parallel()
 

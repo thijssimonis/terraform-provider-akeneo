@@ -160,7 +160,7 @@ func (r *FamilyResource) Read(ctx context.Context, req resource.ReadRequest, res
 	apiData, err := r.client.GetFamily(data.Code.ValueString(), nil)
 	if err != nil {
 		resp.Diagnostics.AddError(
-			"Error while creating a family",
+			"Error while reading a family",
 			"An unexpected error occurred when reading family. \n\n"+
 				"Akeneo API Error: "+err.Error(),
 		)

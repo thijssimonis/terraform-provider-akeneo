@@ -8,6 +8,11 @@ import (
 	"github.com/thijssimonis/terraform-provider-akeneo/internal/akeneox"
 )
 
+func TestMeasurementFamilyResourceDelete(t *testing.T) {
+	t.Parallel()
+	assertDeleteUnsupported(t, &MeasurementFamilyResource{}, "akeneo_measurement_family", "This resource does not support deletes. The Akeneo API does not support deletes for measurement family.")
+}
+
 func TestMeasurementFamilyResource(t *testing.T) {
 	t.Parallel()
 

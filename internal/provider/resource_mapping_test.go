@@ -6,8 +6,36 @@ import (
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-framework/diag"
+	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
+
+func assertDeleteUnsupported(t *testing.T, res resource.Resource, typeName, detail string) {
+	t.Helper()
+	ctx := context.Background()
+
+	meta := resource.MetadataResponse{}
+	res.Metadata(ctx, resource.MetadataRequest{ProviderTypeName: "akeneo"}, &meta)
+	if meta.TypeName != typeName {
+		t.Fatalf("type name = %s, want %s", meta.TypeName, typeName)
+	}
+
+	resp := resource.DeleteResponse{}
+	res.Delete(ctx, resource.DeleteRequest{}, &resp)
+	if !resp.Diagnostics.HasError() {
+		t.Fatal("delete returned no error")
+	}
+	errors := resp.Diagnostics.Errors()
+	if len(errors) != 1 {
+		t.Fatalf("delete errors = %d, want 1", len(errors))
+	}
+	if errors[0].Summary() != "This resource does not support deletes" {
+		t.Fatalf("delete summary = %q", errors[0].Summary())
+	}
+	if errors[0].Detail() != detail {
+		t.Fatalf("delete detail = %q, want %q", errors[0].Detail(), detail)
+	}
+}
 
 func unmarshalExample[T any](t *testing.T, raw string) T {
 	t.Helper()

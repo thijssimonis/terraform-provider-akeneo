@@ -7,6 +7,11 @@ import (
 	"github.com/thijssimonis/terraform-provider-akeneo/internal/akeneox"
 )
 
+func TestAssociationTypeResourceDelete(t *testing.T) {
+	t.Parallel()
+	assertDeleteUnsupported(t, &AssociationTypeResource{}, "akeneo_association_type", "This resource does not support deletes. The Akeneo API does not support deletes for association types.")
+}
+
 func TestAssociationTypeResource(t *testing.T) {
 	t.Parallel()
 

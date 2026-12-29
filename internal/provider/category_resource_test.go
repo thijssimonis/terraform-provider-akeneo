@@ -7,6 +7,11 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 )
 
+func TestCategoryResourceDelete(t *testing.T) {
+	t.Parallel()
+	assertDeleteUnsupported(t, &CategoryResource{}, "akeneo_category", "This resource does not support deletes. The Akeneo API does not support deletes for categories.")
+}
+
 func TestCategoryResource(t *testing.T) {
 	t.Parallel()
 

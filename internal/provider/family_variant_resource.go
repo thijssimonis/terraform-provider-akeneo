@@ -175,7 +175,7 @@ func (r *FamilyVariantResource) Read(ctx context.Context, req resource.ReadReque
 	apiData, err := r.client.GetFamilyVariant(data.FamilyCode.ValueString(), data.Code.ValueString())
 	if err != nil {
 		resp.Diagnostics.AddError(
-			"Error while creating a family variant",
+			"Error while reading a family variant",
 			"An unexpected error occurred when reading family variant. \n\n"+
 				"Akeneo API Error: "+err.Error(),
 		)
@@ -215,8 +215,8 @@ func (r *FamilyVariantResource) Update(ctx context.Context, req resource.UpdateR
 	err := r.client.UpdateOrCreate(data.FamilyCode.ValueString(), data.Code.ValueString(), *apiData)
 	if err != nil {
 		resp.Diagnostics.AddError(
-			"Error while updating a family",
-			"An unexpected error occurred when updating family. \n\n"+
+			"Error while updating a family variant",
+			"An unexpected error occurred when updating family variant. \n\n"+
 				"Akeneo API Error: "+err.Error(),
 		)
 		return

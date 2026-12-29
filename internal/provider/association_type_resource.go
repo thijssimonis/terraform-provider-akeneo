@@ -185,8 +185,8 @@ func (r *AssociationTypeResource) Update(ctx context.Context, req resource.Updat
 	err := r.client.UpdateAssociationTypes(*apiData)
 	if err != nil {
 		resp.Diagnostics.AddError(
-			"Error while creating a association type",
-			"An unexpected error occurred when creating association type. \n\n"+
+			"Error while updating an association type",
+			"An unexpected error occurred when updating association type. \n\n"+
 				"Akeneo API Error: "+err.Error(),
 		)
 		return

@@ -142,7 +142,7 @@ func (r *CategoryResource) Read(ctx context.Context, req resource.ReadRequest, r
 	apiData, err := r.client.GetCategory(data.Code.ValueString())
 	if err != nil {
 		resp.Diagnostics.AddError(
-			"Error while creating a category",
+			"Error while reading a category",
 			"An unexpected error occurred when reading category. \n\n"+
 				"Akeneo API Error: "+err.Error(),
 		)

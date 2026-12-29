@@ -11,6 +11,11 @@ import (
 // Enterprise-only types are left out: asset collection, reference entity,
 // reference entity collection, and table.
 // https://api.akeneo.com/concepts/catalog-structure.html#attribute
+func TestAttributeResourceDelete(t *testing.T) {
+	t.Parallel()
+	assertDeleteUnsupported(t, &AttributeResource{}, "akeneo_attribute", "This resource does not support deletes. The Akeneo API does not support deletes for attributes.")
+}
+
 func TestAttributeResource(t *testing.T) {
 	t.Parallel()
 

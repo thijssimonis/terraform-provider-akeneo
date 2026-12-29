@@ -7,6 +7,11 @@ import (
 	"github.com/thijssimonis/terraform-provider-akeneo/internal/akeneox"
 )
 
+func TestAttributeGroupResourceDelete(t *testing.T) {
+	t.Parallel()
+	assertDeleteUnsupported(t, &AttributeGroupResource{}, "akeneo_attribute_group", "This resource does not support deletes. The Akeneo API does not support deletes for attribute group.")
+}
+
 func TestAttributeGroupResource(t *testing.T) {
 	t.Parallel()
 

@@ -286,7 +286,7 @@ func (r *MeasurementFamilyResource) Update(ctx context.Context, req resource.Upd
 				if r.Message != "" {
 					resp.Diagnostics.AddError(
 						"Error while updating a measurement family",
-						"An unexpected error occurred when creating measurement family. \n\n"+
+						"An unexpected error occurred when updating measurement family. \n\n"+
 							"Akeneo API Error: "+r.Message,
 					)
 				}

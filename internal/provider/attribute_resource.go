@@ -657,7 +657,8 @@ func (r *AttributeResource) mapToTfObject(respDiags *diag.Diagnostics, data *Att
 	if attrData.MaxFileSize != nil {
 		v, err := strconv.ParseInt(*attrData.MaxFileSize, 10, 64)
 		if err != nil {
-			respDiags.AddError("Error parsing float value", "Error parsing float value. \n\n"+"Error: "+err.Error())
+			respDiags.AddError("Error parsing integer value", "Error parsing integer value. \n\n"+"Error: "+err.Error())
+			return
 		}
 		data.MaxFileSize = types.Int64Value(v)
 	}

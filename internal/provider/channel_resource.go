@@ -162,7 +162,7 @@ func (r *ChannelResource) Read(ctx context.Context, req resource.ReadRequest, re
 	apiData, err := r.client.GetChannel(data.Code.ValueString())
 	if err != nil {
 		resp.Diagnostics.AddError(
-			"Error while creating a channel",
+			"Error while reading a channel",
 			"An unexpected error occurred when reading channel. \n\n"+
 				"Akeneo API Error: "+err.Error(),
 		)
