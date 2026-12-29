@@ -351,6 +351,6 @@ func (r *ChannelResource) mapToTfObject(respDiags *diag.Diagnostics, data *Chann
 		if diags.HasError() {
 			respDiags.Append(diags...)
 		}
-		data.Labels = mapVal
+		data.ConversionUnits = mapVal
 	}
 }

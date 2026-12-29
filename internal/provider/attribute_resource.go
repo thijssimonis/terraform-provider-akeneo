@@ -3,6 +3,9 @@ package provider
 import (
 	"context"
 	"fmt"
+	"math/big"
+	"strconv"
+
 	goakeneo "github.com/ezifyio/go-akeneo"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
@@ -17,8 +20,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/thijssimonis/terraform-provider-akeneo/internal/akeneox"
 	"github.com/thijssimonis/terraform-provider-akeneo/internal/validator/stringvalidatorx"
-	"math/big"
-	"strconv"
 )
 
 // Ensure provider defined types fully satisfy framework interfaces.
@@ -640,7 +641,7 @@ func (r *AttributeResource) mapToTfObject(respDiags *diag.Diagnostics, data *Att
 	if attrData.DateMax != nil {
 		data.DateMax = types.StringValue(*attrData.DateMax)
 	}
-	if attrData.AvailableLocales != nil {
+	if attrData.AllowedExtensions != nil {
 		elements := make([]attr.Value, len(attrData.AllowedExtensions))
 
 		for k, v := range attrData.AllowedExtensions {
@@ -658,7 +659,7 @@ func (r *AttributeResource) mapToTfObject(respDiags *diag.Diagnostics, data *Att
 		if err != nil {
 			respDiags.AddError("Error parsing float value", "Error parsing float value. \n\n"+"Error: "+err.Error())
 		}
-		data.MaxCharacters = types.Int64Value(v)
+		data.MaxFileSize = types.Int64Value(v)
 	}
 	if attrData.ReferenceDataName != nil {
 		data.ReferenceDataName = types.StringValue(*attrData.ReferenceDataName)
