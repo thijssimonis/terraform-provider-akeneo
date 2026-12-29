@@ -3,6 +3,17 @@
 This provider aims to implement Akeneo catalog structure resources for easy management and keeping all of your environments in sync.
 At the moment Akeneo does not support deletion of most of these types, so does this provider (upon such try, the provider will throw an error).
 
+```hcl
+terraform {
+  required_providers {
+    akeneo = {
+      source  = "thijssimonis/akeneo"
+      version = "~>1.0.0"
+    }
+  }
+}
+```
+
 ## Features
 
 - Importing resources from Akeneo (possible, not tested)
@@ -17,6 +28,7 @@ At the moment Akeneo does not support deletion of most of these types, so does t
 - Attribute
 - Attribute Option
 - Attribute Group
+- Association Type
 
 ## Requirements
 
