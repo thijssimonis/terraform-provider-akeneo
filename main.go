@@ -8,8 +8,8 @@ import (
 	"flag"
 	"log"
 
-	"github.com/thijssimonis/terraform-provider-akeneo/internal/provider"
 	"github.com/hashicorp/terraform-plugin-framework/providerserver"
+	"github.com/thijssimonis/terraform-provider-akeneo/internal/provider"
 )
 
 var (

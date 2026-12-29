@@ -3,8 +3,6 @@ package provider
 import (
 	"context"
 	"fmt"
-	"github.com/thijssimonis/terraform-provider-akeneo/internal/akeneox"
-	"github.com/thijssimonis/terraform-provider-akeneo/internal/validator/stringvalidatorx"
 	goakeneo "github.com/ezifyio/go-akeneo"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/mapvalidator"
@@ -15,6 +13,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
+	"github.com/thijssimonis/terraform-provider-akeneo/internal/akeneox"
+	"github.com/thijssimonis/terraform-provider-akeneo/internal/validator/stringvalidatorx"
 )
 
 // Ensure provider defined types fully satisfy framework interfaces.
